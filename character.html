@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>Claudeカニ</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5efe6 0%, #faf3ea 100%);
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow: hidden;
+    position: relative;
+  }
+  .info {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    color: #8a8a9e;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* キャラクター本体 */
+  .character {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 110px;
+    height: 90px;
+    cursor: pointer;
+    animation: float 2.4s ease-in-out infinite;
+    user-select: none;
+    z-index: 100;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50%      { transform: translateY(-6px) rotate(2deg); }
+  }
+
+  /* Claudeブランドカラー */
+  :root {
+    --crab-main: #d97757;     /* Claudeのオレンジ */
+    --crab-dark: #b85e3f;
+    --crab-light: #e89070;
+  }
+
+  /* 甲羅（体） */
+  .body {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    width: 70px;
+    height: 50px;
+    background: var(--crab-main);
+    border-radius: 50% 50% 40% 40% / 60% 60% 40% 40%;
+    box-shadow:
+      inset -5px -8px 0 var(--crab-dark),
+      inset 5px 4px 0 var(--crab-light),
+      0 6px 14px rgba(180, 90, 60, 0.3);
+    z-index: 5;
+  }
+
+  /* 目（白い部分） */
+  .eye-stalk {
+    position: absolute;
+    top: 14px;
+    width: 14px;
+    height: 22px;
+    background: var(--crab-main);
+    border-radius: 50% 50% 30% 30%;
+    z-index: 6;
+    box-shadow: inset -2px 0 0 var(--crab-dark);
+  }
+  .eye-stalk.left  { left: 38px; transform: rotate(-8deg); }
+  .eye-stalk.right { right: 38px; transform: rotate(8deg); }
+
+  .eye {
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 10px;
+    background: #fff;
+    border-radius: 50%;
+    overflow: hidden;
+  }
+  .eye::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 5px;
+    height: 5px;
+    background: #2a2a3a;
+    border-radius: 50%;
+    animation: blink 4s infinite;
+  }
+  @keyframes blink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    95%           { transform: scaleY(0.1); }
+  }
+
+  /* 口 */
+  .mouth {
+    position: absolute;
+    top: 56px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 8px;
+    border: 2px solid var(--crab-dark);
+    border-top: none;
+    border-radius: 0 0 16px 16px;
+    z-index: 7;
+  }
+
+  /* ほっぺ */
+  .cheek {
+    position: absolute;
+    top: 54px;
+    width: 8px;
+    height: 5px;
+    background: #ff8c6b;
+    border-radius: 50%;
+    opacity: 0.6;
+    z-index: 7;
+  }
+  .cheek.left  { left: 30px; }
+  .cheek.right { right: 30px; }
+
+  /* ハサミ */
+  .claw {
+    position: absolute;
+    bottom: 18px;
+    width: 26px;
+    height: 30px;
+    z-index: 4;
+  }
+  .claw.left  { left: -2px;  animation: clawL 1.6s ease-in-out infinite; transform-origin: top right; }
+  .claw.right { right: -2px; animation: clawR 1.6s ease-in-out infinite; transform-origin: top left; }
+  @keyframes clawL {
+    0%, 100% { transform: rotate(-10deg); }
+    50%      { transform: rotate(-25deg); }
+  }
+  @keyframes clawR {
+    0%, 100% { transform: rotate(10deg); }
+    50%      { transform: rotate(25deg); }
+  }
+  .claw-arm {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 18px;
+    background: var(--crab-main);
+    border-radius: 4px;
+    box-shadow: inset -2px 0 0 var(--crab-dark);
+  }
+  .claw-pincer {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 22px;
+    height: 20px;
+    background: var(--crab-main);
+    border-radius: 50% 50% 40% 40%;
+    box-shadow:
+      inset -3px -3px 0 var(--crab-dark),
+      inset 2px 2px 0 var(--crab-light);
+  }
+  /* ハサミの切れ目 */
+  .claw-pincer::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 3px;
+    background: var(--crab-dark);
+    border-radius: 2px;
+  }
+
+  /* 脚 */
+  .leg {
+    position: absolute;
+    bottom: 6px;
+    width: 6px;
+    height: 18px;
+    background: var(--crab-main);
+    border-radius: 3px;
+    box-shadow: inset -1px 0 0 var(--crab-dark);
+    z-index: 3;
+  }
+  .leg.l1 { left: 22px; transform: rotate(-30deg); animation: legA 0.8s infinite; }
+  .leg.l2 { left: 32px; transform: rotate(-15deg); animation: legB 0.8s infinite; }
+  .leg.r1 { right: 22px; transform: rotate(30deg); animation: legB 0.8s infinite; }
+  .leg.r2 { right: 32px; transform: rotate(15deg); animation: legA 0.8s infinite; }
+  @keyframes legA {
+    0%, 100% { transform: translateY(0) rotate(-22deg); }
+    50%      { transform: translateY(-3px) rotate(-30deg); }
+  }
+  @keyframes legB {
+    0%, 100% { transform: translateY(-3px) rotate(-15deg); }
+    50%      { transform: translateY(0) rotate(-22deg); }
+  }
+  .leg.r1 { animation-name: legAr; }
+  .leg.r2 { animation-name: legBr; }
+  @keyframes legAr {
+    0%, 100% { transform: translateY(0) rotate(22deg); }
+    50%      { transform: translateY(-3px) rotate(30deg); }
+  }
+  @keyframes legBr {
+    0%, 100% { transform: translateY(-3px) rotate(15deg); }
+    50%      { transform: translateY(0) rotate(22deg); }
+  }
+
+  /* クリック時のジャンプ */
+  .character.jump {
+    animation: jump 0.5s ease-out;
+  }
+  @keyframes jump {
+    0%   { transform: translateY(0) scale(1); }
+    30%  { transform: translateY(-40px) scale(1.1, 0.9); }
+    60%  { transform: translateY(0) scale(0.95, 1.05); }
+    100% { transform: translateY(0) scale(1); }
+  }
+
+  /* 吹き出し */
+  .speech {
+    position: fixed;
+    bottom: 130px;
+    right: 30px;
+    background: #fff;
+    padding: 10px 16px;
+    border-radius: 16px;
+    font-size: 13px;
+    color: #555;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+    z-index: 99;
+  }
+  .speech.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .speech::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    right: 40px;
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    transform: rotate(45deg);
+  }
+</style>
+</head>
+<body>
+  <div class="info">
+    Claudeカニをクリックしてみてね 🦀<br>
+    <small>ドラッグで移動もできるよ</small>
+  </div>
+
+  <div class="speech" id="speech">こんにちは！</div>
+
+  <div class="character" id="char">
+    <!-- 脚 -->
+    <div class="leg l1"></div>
+    <div class="leg l2"></div>
+    <div class="leg r1"></div>
+    <div class="leg r2"></div>
+
+    <!-- ハサミ -->
+    <div class="claw left">
+      <div class="claw-arm"></div>
+      <div class="claw-pincer"></div>
+    </div>
+    <div class="claw right">
+      <div class="claw-arm"></div>
+      <div class="claw-pincer"></div>
+    </div>
+
+    <!-- 体 -->
+    <div class="body"></div>
+
+    <!-- 目 -->
+    <div class="eye-stalk left"><div class="eye"></div></div>
+    <div class="eye-stalk right"><div class="eye"></div></div>
+
+    <!-- 口・ほっぺ -->
+    <div class="cheek left"></div>
+    <div class="cheek right"></div>
+    <div class="mouth"></div>
+  </div>
+
+<script>
+  const char = document.getElementById('char');
+  const speech = document.getElementById('speech');
+  const messages = [
+    'こんにちは！',
+    'カニカニ〜',
+    'よこに歩くよ',
+    'ハサミでチョキン',
+    'おつかれさま！',
+    'なにかお手伝いする？',
+    'ぷくぷく',
+    'Claudeだよ🦀'
+  ];
+
+  function showSpeech() {
+    speech.textContent = messages[Math.floor(Math.random() * messages.length)];
+    speech.classList.add('show');
+    clearTimeout(showSpeech.t);
+    showSpeech.t = setTimeout(() => speech.classList.remove('show'), 2000);
+  }
+
+  char.addEventListener('click', () => {
+    char.classList.remove('jump');
+    void char.offsetWidth;
+    char.classList.add('jump');
+    showSpeech();
+  });
+
+  // ドラッグで移動
+  let dragging = false, offsetX = 0, offsetY = 0, moved = false;
+  char.addEventListener('mousedown', (e) => {
+    dragging = true;
+    moved = false;
+    const rect = char.getBoundingClientRect();
+    offsetX = e.clientX - rect.left;
+    offsetY = e.clientY - rect.top;
+    char.style.animation = 'none';
+    char.style.transition = 'none';
+  });
+  document.addEventListener('mousemove', (e) => {
+    if (!dragging) return;
+    moved = true;
+    char.style.left = (e.clientX - offsetX) + 'px';
+    char.style.top  = (e.clientY - offsetY) + 'px';
+    char.style.right = 'auto';
+    char.style.bottom = 'auto';
+  });
+  document.addEventListener('mouseup', () => {
+    if (!dragging) return;
+    dragging = false;
+    char.style.animation = '';
+    if (moved) {
+      char.style.transition = 'top 0.4s cubic-bezier(.5,1.6,.5,1)';
+      const maxTop = window.innerHeight - char.offsetHeight - 30;
+      char.style.top = maxTop + 'px';
+    }
+  });
+</script>
+</body>
+</html>
