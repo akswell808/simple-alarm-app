@@ -8,7 +8,7 @@ from datetime import datetime
 from pathlib import Path
 
 # ファイルパス
-DIET_FILE = Path(__file__).parent.parent.parent.parent / 'diet-data' / 'diet_all.md'
+DIET_FILE = Path.home() / 'diet-data' / 'diet_all.md'
 
 def get_weekday(date_str):
     """YYYY/MM/DD -> 曜日"""
