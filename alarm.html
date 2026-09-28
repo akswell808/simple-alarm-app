@@ -226,6 +226,41 @@
         .alarm-modal button:hover {
             background-color: #c53535;
         }
+
+        .support {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #4a4a60;
+            text-align: center;
+        }
+
+        .support p {
+            font-size: 13px;
+            color: #aaa;
+            margin-bottom: 12px;
+        }
+
+        .support-btn {
+            display: inline-block;
+            background-color: #2e9e5b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .support-btn:hover {
+            background-color: #268a4e;
+        }
+
+        .support-btn.disabled {
+            background-color: #4a4a60;
+            opacity: 0.5;
+            pointer-events: none;
+        }
     </style>
 </head>
 <body>
@@ -241,6 +276,11 @@
         <div class="alarm-list" id="alarmList">
             <div class="empty-message">アラームを追加してください</div>
         </div>
+
+        <div class="support">
+            <p>このアプリを気に入ったら応援してください</p>
+            <a class="support-btn" id="supportBtn" target="_blank" rel="noopener noreferrer"></a>
+        </div>
     </div>
 
     <div class="alarm-active" id="alarmActive">
@@ -252,6 +292,10 @@
     </div>
 
     <script>
+        // 受け取り額と決済リンク。Stripe Payment Link や PayPal.me など、自分のアカウントで発行した $250 のリンクを設定する
+        const SUPPORT_AMOUNT_USD = 250;
+        const SUPPORT_PAYMENT_URL = '';
+
         let alarms = JSON.parse(localStorage.getItem('alarms') || '[]');
         let currentAlarmId = null;
 
@@ -396,8 +440,20 @@
         });
         document.getElementById('stopBtn').addEventListener('click', hideAlarmAlert);
 
+        function renderSupport() {
+            const btn = document.getElementById('supportBtn');
+            btn.textContent = `💲 $${SUPPORT_AMOUNT_USD} で応援する`;
+            if (SUPPORT_PAYMENT_URL) {
+                btn.href = SUPPORT_PAYMENT_URL;
+            } else {
+                btn.classList.add('disabled');
+                btn.title = '決済リンクが未設定です';
+            }
+        }
+
         // 初期表示
         renderAlarms();
+        renderSupport();
 
         // 毎秒チェック
         setInterval(checkAlarms, 1000);
